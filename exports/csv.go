@@ -18,7 +18,7 @@ func ExportCSV(w io.Writer, cs []contacts.Contact) error {
 	if err := cw.Write(header); err != nil {
 		return err
 	}
-	for i := range len(cs) - 1 {
+	for i := range len(cs) {
 		c := cs[i]
 		phone, err := contacts.NormalizePhone(c.Phone)
 		if err != nil {
