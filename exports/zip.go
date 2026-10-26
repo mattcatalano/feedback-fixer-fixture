@@ -3,13 +3,32 @@ package exports
 import "strings"
 
 // LookupCity returns the city and state for a US ZIP code as stored on a
-// contact. ok is false when the ZIP is not in the table.
+// contact. The input may carry a +4 extension or stray punctuation; it is
+// reduced to the five-digit base ZIP before lookup. ok is false when the ZIP
+// is not in the table.
 func LookupCity(zip string) (city, state string, ok bool) {
-	e, ok := zipTable[strings.TrimSpace(zip)]
+	e, ok := zipTable[baseZip(zip)]
 	if !ok {
 		return "", "", false
 	}
 	return e.city, e.state, true
+}
+
+// baseZip reduces zip to its five-digit base: digits are kept, everything
+// else is dropped, and the first five digits are taken, so both "02108" and
+// "02108-1234" yield "02108".
+func baseZip(zip string) string {
+	var b strings.Builder
+	for _, r := range zip {
+		if r >= '0' && r <= '9' {
+			b.WriteRune(r)
+		}
+	}
+	d := b.String()
+	if len(d) > 5 {
+		d = d[:5]
+	}
+	return d
 }
 
 type place struct{ city, state string }
