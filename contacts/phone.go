@@ -23,7 +23,7 @@ func NormalizePhone(raw string) (string, error) {
 	case len(d) == 10:
 		return d, nil
 	case len(d) == 11 && d[0] == '1':
-		return d[1:10], nil
+		return d[1:11], nil
 	default:
 		return "", ErrInvalidPhone
 	}
