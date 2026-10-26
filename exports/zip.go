@@ -2374,6 +2374,7 @@ var zipTable = map[string]place{
 	"90166": {"Ashville", "CO"},
 	"90181": {"Glen Falls", "GA"},
 	"90192": {"Brookville", "CA"},
+	"90210": {"Beverly Hills", "CA"},
 	"90241": {"Wood Grove", "MD"},
 	"90277": {"Clearburg", "WI"},
 	"90353": {"Glen City", "NJ"},
