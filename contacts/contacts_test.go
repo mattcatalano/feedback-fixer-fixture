@@ -25,6 +25,15 @@ func TestNormalizePhoneRejectsGarbage(t *testing.T) {
 	}
 }
 
+func TestHasTagIgnoresSurroundingWhitespaceInStoredTag(t *testing.T) {
+	c := Contact{Name: "Ana", Tags: []string{" buyer "}}
+	for _, tag := range []string{"buyer", " Buyer ", "BUYER"} {
+		if !c.HasTag(tag) {
+			t.Errorf("Contact{Tags: []string{%q}}.HasTag(%q) = false, want true", " buyer ", tag)
+		}
+	}
+}
+
 func TestFilterByTag(t *testing.T) {
 	cs := []Contact{
 		{Name: "Ana", Tags: []string{"Buyer"}},
