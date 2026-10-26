@@ -3,9 +3,14 @@ package exports
 import "strings"
 
 // LookupCity returns the city and state for a US ZIP code as stored on a
-// contact. ok is false when the ZIP is not in the table.
+// contact. ZIP+4 codes such as "02108-1234" (or "021081234") resolve via
+// their five-digit base. ok is false when the ZIP is not in the table.
 func LookupCity(zip string) (city, state string, ok bool) {
-	e, ok := zipTable[strings.TrimSpace(zip)]
+	zip = strings.TrimSpace(zip)
+	if len(zip) > 5 {
+		zip = zip[:5]
+	}
+	e, ok := zipTable[zip]
 	if !ok {
 		return "", "", false
 	}
