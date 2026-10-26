@@ -25,6 +25,15 @@ func TestNormalizePhoneRejectsGarbage(t *testing.T) {
 	}
 }
 
+func TestHasTagTrimsStoredTag(t *testing.T) {
+	c := Contact{Name: "Ana", Tags: []string{" Buyer", "\tvip\n"}}
+	for _, tag := range []string{"buyer", " Buyer ", "VIP"} {
+		if !c.HasTag(tag) {
+			t.Errorf("HasTag(%q) = false, want true for tags %q", tag, c.Tags)
+		}
+	}
+}
+
 func TestFilterByTag(t *testing.T) {
 	cs := []Contact{
 		{Name: "Ana", Tags: []string{"Buyer"}},
