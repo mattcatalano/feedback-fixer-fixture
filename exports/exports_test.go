@@ -22,6 +22,13 @@ func TestLookupCityFiveDigit(t *testing.T) {
 	}
 }
 
+func TestLookupCityZipPlusFour(t *testing.T) {
+	city, state, ok := LookupCity("33101-3845")
+	if !ok || city != "Miami" || state != "FL" {
+		t.Errorf("LookupCity(33101-3845) = %q, %q, %v", city, state, ok)
+	}
+}
+
 func TestLookupCityUnknown(t *testing.T) {
 	if _, _, ok := LookupCity("00000"); ok {
 		t.Error("LookupCity(00000) ok = true, want false")
