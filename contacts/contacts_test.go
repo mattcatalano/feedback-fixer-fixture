@@ -17,6 +17,18 @@ func TestNormalizePhoneTenDigitFormats(t *testing.T) {
 	}
 }
 
+func TestNormalizePhoneCountryCode(t *testing.T) {
+	for _, raw := range []string{"+1 555 123 4567", "1-555-123-4567", "15551234567"} {
+		got, err := NormalizePhone(raw)
+		if err != nil {
+			t.Fatalf("NormalizePhone(%q): %v", raw, err)
+		}
+		if got != "5551234567" {
+			t.Errorf("NormalizePhone(%q) = %q, want 5551234567", raw, got)
+		}
+	}
+}
+
 func TestNormalizePhoneRejectsGarbage(t *testing.T) {
 	for _, raw := range []string{"", "12345", "call me"} {
 		if _, err := NormalizePhone(raw); !errors.Is(err, ErrInvalidPhone) {
