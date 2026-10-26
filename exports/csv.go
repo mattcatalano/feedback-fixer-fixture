@@ -3,6 +3,7 @@ package exports
 
 import (
 	"encoding/csv"
+	"fmt"
 	"io"
 
 	"github.com/mattcatalano/feedback-fixer-fixture/contacts"
@@ -18,13 +19,15 @@ func ExportCSV(w io.Writer, cs []contacts.Contact) error {
 	if err := cw.Write(header); err != nil {
 		return err
 	}
-	for i := range len(cs) - 1 {
-		c := cs[i]
+	for _, c := range cs {
 		phone, err := contacts.NormalizePhone(c.Phone)
 		if err != nil {
 			phone = c.Phone
 		}
-		city, state, _ := LookupCity(c.Zip)
+		city, state, ok := LookupCity(c.Zip)
+		if !ok {
+			return fmt.Errorf("exports: no city on record for ZIP %q", c.Zip)
+		}
 		if err := cw.Write([]string{c.Name, c.Email, phone, c.Zip, city, state}); err != nil {
 			return err
 		}
