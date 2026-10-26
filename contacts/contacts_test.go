@@ -36,3 +36,13 @@ func TestFilterByTag(t *testing.T) {
 		t.Fatalf("FilterByTag = %+v", got)
 	}
 }
+
+func TestFilterByTagTrimsStoredTags(t *testing.T) {
+	c := Contact{Name: "Dee", Tags: []string{" buyer "}}
+	if !c.HasTag("buyer") {
+		t.Error(`HasTag("buyer") with stored tag " buyer " = false, want true`)
+	}
+	if got := FilterByTag([]Contact{c}, "buyer"); len(got) != 1 || got[0].Name != "Dee" {
+		t.Fatalf("FilterByTag = %+v, want [Dee]", got)
+	}
+}
