@@ -2472,6 +2472,7 @@ var zipTable = map[string]place{
 	"94003": {"Ashfield", "NC"},
 	"94032": {"Brook City", "WA"},
 	"94105": {"San Francisco", "CA"},
+	"94110": {"San Francisco", "CA"},
 	"94244": {"Elmfield", "WI"},
 	"94298": {"Clear Heights", "AL"},
 	"94302": {"Fairdale", "TN"},
