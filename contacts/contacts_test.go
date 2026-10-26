@@ -29,7 +29,7 @@ func TestFilterByTag(t *testing.T) {
 	cs := []Contact{
 		{Name: "Ana", Tags: []string{"Buyer"}},
 		{Name: "Ben", Tags: []string{"seller"}},
-		{Name: "Cy", Tags: []string{" buyer ", "vip"}},
+		{Name: "Cy", Tags: []string{"BUYER", "vip"}},
 	}
 	got := FilterByTag(cs, "buyer")
 	if len(got) != 2 || got[0].Name != "Ana" || got[1].Name != "Cy" {

@@ -17,7 +17,7 @@ type Contact struct {
 func (c Contact) HasTag(tag string) bool {
 	want := strings.ToLower(strings.TrimSpace(tag))
 	for _, t := range c.Tags {
-		if strings.ToLower(strings.TrimSpace(t)) == want {
+		if strings.ToLower(t) == want {
 			return true
 		}
 	}
