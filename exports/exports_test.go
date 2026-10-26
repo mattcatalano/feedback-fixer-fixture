@@ -3,6 +3,8 @@ package exports
 import (
 	"bytes"
 	"testing"
+
+	"github.com/mattcatalano/feedback-fixer-fixture/contacts"
 )
 
 func TestExportCSVHeaderOnlyForNoContacts(t *testing.T) {
@@ -12,6 +14,25 @@ func TestExportCSVHeaderOnlyForNoContacts(t *testing.T) {
 	}
 	if got, want := buf.String(), "name,email,phone,zip,city,state\n"; got != want {
 		t.Errorf("ExportCSV(nil) = %q, want %q", got, want)
+	}
+}
+
+func TestExportCSVWritesEveryContact(t *testing.T) {
+	cs := []contacts.Contact{
+		{Name: "Ada", Email: "ada@example.com", Phone: "(555) 123-4567", Zip: "10001"},
+		{Name: "Grace", Email: "grace@example.com", Phone: "555-987-6543", Zip: "60601"},
+		{Name: "Linus", Email: "linus@example.com", Phone: "5551112222", Zip: "33101"},
+	}
+	var buf bytes.Buffer
+	if err := ExportCSV(&buf, cs); err != nil {
+		t.Fatal(err)
+	}
+	want := "name,email,phone,zip,city,state\n" +
+		"Ada,ada@example.com,5551234567,10001,New York,NY\n" +
+		"Grace,grace@example.com,5559876543,60601,Chicago,IL\n" +
+		"Linus,linus@example.com,5551112222,33101,Miami,FL\n"
+	if got := buf.String(); got != want {
+		t.Errorf("ExportCSV output = %q, want %q", got, want)
 	}
 }
 
