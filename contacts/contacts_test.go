@@ -25,6 +25,27 @@ func TestNormalizePhoneRejectsGarbage(t *testing.T) {
 	}
 }
 
+func TestHasTagTrimsStoredTags(t *testing.T) {
+	c := Contact{Name: "Dee", Tags: []string{" buyer ", "\tvip\n"}}
+	for _, tag := range []string{"buyer", "VIP"} {
+		if !c.HasTag(tag) {
+			t.Errorf("HasTag(%q) = false, want true for stored tags %q", tag, c.Tags)
+		}
+	}
+}
+
+func TestFilterByTagIncludesContactsWithPaddedStoredTags(t *testing.T) {
+	cs := []Contact{
+		{Name: "Ana", Tags: []string{"buyer"}},
+		{Name: "Ben", Tags: []string{"seller"}},
+		{Name: "Cy", Tags: []string{" buyer"}},
+	}
+	got := FilterByTag(cs, "buyer")
+	if len(got) != 2 || got[0].Name != "Ana" || got[1].Name != "Cy" {
+		t.Fatalf("FilterByTag = %+v, want Ana and Cy", got)
+	}
+}
+
 func TestFilterByTag(t *testing.T) {
 	cs := []Contact{
 		{Name: "Ana", Tags: []string{"Buyer"}},
