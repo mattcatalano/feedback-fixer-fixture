@@ -17,6 +17,18 @@ func TestNormalizePhoneTenDigitFormats(t *testing.T) {
 	}
 }
 
+func TestNormalizePhoneTrimsLeadingCountryCodeOne(t *testing.T) {
+	for _, raw := range []string{"+1 (234) 567-8901", "1-234-567-8901", "12345678901"} {
+		got, err := NormalizePhone(raw)
+		if err != nil {
+			t.Fatalf("NormalizePhone(%q): %v", raw, err)
+		}
+		if got != "2345678901" {
+			t.Errorf("NormalizePhone(%q) = %q, want 2345678901", raw, got)
+		}
+	}
+}
+
 func TestNormalizePhoneRejectsGarbage(t *testing.T) {
 	for _, raw := range []string{"", "12345", "call me"} {
 		if _, err := NormalizePhone(raw); !errors.Is(err, ErrInvalidPhone) {
