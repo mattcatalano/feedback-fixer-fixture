@@ -18,3 +18,27 @@ Run the tests per module:
 (cd contacts && go test ./...)
 (cd exports && go test ./...)
 ```
+
+## Manual Feedback Fixer test
+
+The approval-bound execution and publication workflows are installed on `main`.
+Their trusted runtime bundle is pinned in `.github/feedback-fixer-tooling.json`;
+neither workflow runs automatically when feedback is submitted.
+
+From the Nexus `feature/feedback-plan-lifecycle` worktree's `pipelines/` directory:
+
+```sh
+make send-feedback-flag-local FLAG=bug-csv-missing-contact
+```
+
+Follow the issue link in the local worker log. Wait for its proposed plan, then
+post `/iterate <your requested change>` as a standalone comment. Wait for the
+superseding plan before posting a standalone `/approve`. Approval should produce
+one isolated fix run and one AI-generated PR; this repository's ordinary CI then
+runs. Nothing automatically merges, closes the issue, or deploys.
+
+The local worker is explicitly pinned to this repository. Keep the older Tilt
+checkout stopped while using this manually prepared worker; it would overwrite
+the deployment configuration. The two fixture-only GitHub tokens expire on
+2026-11-15. The executor uses the existing local development model key and budget;
+no publishing token or model key is injected into generated-code containers.

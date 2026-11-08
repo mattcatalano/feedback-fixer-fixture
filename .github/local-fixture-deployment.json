@@ -1,0 +1,137 @@
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "user-feedback-fixer",
+    "namespace": "nexus-pipelines-local",
+    "labels": {
+      "app": "user-feedback-fixer",
+      "app.kubernetes.io/part-of": "nexus-pipelines"
+    }
+  },
+  "spec": {
+    "replicas": 1,
+    "strategy": {
+      "type": "Recreate"
+    },
+    "selector": {
+      "matchLabels": {
+        "app": "user-feedback-fixer"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "user-feedback-fixer"
+        }
+      },
+      "spec": {
+        "serviceAccountName": "user-feedback-fixer",
+        "automountServiceAccountToken": false,
+        "securityContext": {
+          "fsGroup": 65534,
+          "runAsGroup": 65534,
+          "runAsNonRoot": true,
+          "runAsUser": 65534,
+          "seccompProfile": {
+            "type": "RuntimeDefault"
+          }
+        },
+        "containers": [
+          {
+            "name": "user-feedback-fixer",
+            "image": "nexus-pipelines-user-feedback-fixer:fixture-2e2f7eff40ba",
+            "imagePullPolicy": "IfNotPresent",
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              },
+              "privileged": false,
+              "readOnlyRootFilesystem": true
+            },
+            "envFrom": [
+              {
+                "configMapRef": {
+                  "name": "shared-config"
+                }
+              }
+            ],
+            "env": [
+              {
+                "name": "NEXUS_ENV",
+                "value": "local"
+              },
+              {
+                "name": "USER_FEEDBACK_FIXER_GITHUB_REPO",
+                "value": "mattcatalano/feedback-fixer-fixture"
+              },
+              {
+                "name": "USER_FEEDBACK_FIXER_RESET_OFFSET",
+                "value": "latest"
+              },
+              {
+                "name": "USER_FEEDBACK_FIXER_GITHUB_TOKEN",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "user-feedback-fixer-secrets",
+                    "key": "USER_FEEDBACK_FIXER_GITHUB_TOKEN"
+                  }
+                }
+              },
+              {
+                "name": "USER_FEEDBACK_FIXER_REVIEW_SIGNING_KEY",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "user-feedback-fixer-secrets",
+                    "key": "USER_FEEDBACK_FIXER_REVIEW_SIGNING_KEY"
+                  }
+                }
+              },
+              {
+                "name": "WORKFLOWS_CLIENT_SECRET",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "shared-secrets",
+                    "key": "WORKFLOWS_CLIENT_SECRET"
+                  }
+                }
+              },
+              {
+                "name": "TMPDIR",
+                "value": "/tmp"
+              }
+            ],
+            "volumeMounts": [
+              {
+                "mountPath": "/tmp",
+                "name": "tmp"
+              }
+            ],
+            "resources": {
+              "limits": {
+                "ephemeral-storage": "1Gi",
+                "memory": "256Mi"
+              },
+              "requests": {
+                "cpu": "50m",
+                "ephemeral-storage": "512Mi",
+                "memory": "128Mi"
+              }
+            }
+          }
+        ],
+        "volumes": [
+          {
+            "emptyDir": {
+              "sizeLimit": "512Mi"
+            },
+            "name": "tmp"
+          }
+        ]
+      }
+    }
+  }
+}
