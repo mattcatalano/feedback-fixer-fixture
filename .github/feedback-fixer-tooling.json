@@ -1,0 +1,41 @@
+{
+  "commands": [
+    "/approve",
+    "/iterate <information>"
+  ],
+  "environments": [
+    "feedback-fixer-execution-local",
+    "feedback-fixer-publication-local"
+  ],
+  "production_or_qa_enabled": false,
+  "purpose": "Local manual Feedback Fixer testing",
+  "schema_version": 1,
+  "source": {
+    "files": {
+      "execution_launch.py": "22500cf93b4f8b86325daa49cc1b4f457c51cb2add63e3fea38e490d51322c30",
+      "executor/Dockerfile": "1ecb10ee2c4b69a340a6ef592616573631ea073a8d347ab8cff0c3b3609ce9b9",
+      "executor/agent.py": "5b27cefcf6a4198c1d3d0986efd60ced46b787702bca6d97e825fde262594d50",
+      "executor/paths.py": "32b7e6bfc8753798199c640583ea98777da61ae33e7ccfb3681a65fdafc40a89",
+      "executor/policy.json": "f5c6bb069e5197648f2a9c9c9c23474b487b496592ea91c80f3b1a2f3a16ff81",
+      "executor/prepare.py": "a7dc9ae6b530af34733452872d95cfefacceae85ba468f3621a076cea0ff2200",
+      "executor/result.py": "72b88700f4a0f8c84556bcab3ee86ac1c9dbe68f50f158fc6e2cd38b5467a1c7",
+      "executor/runner.py": "9420e380b72f91858eeaa8961052cc8fe36322dc0068609a18941aa2952371df",
+      "executor/safety.py": "c4418dd191f838748da7b190aa895e385bd361851beb0f3c507eb5dbf87e4aa1",
+      "executor/sandbox.py": "7f75c1d1599c93a327da64393382c09de513ad87a59038c104e124ca47e13628",
+      "executor/spec.py": "e3dbc521070142bfff095a2751ee763d1778c2f21dc568039a6f02b881580965",
+      "executor/tools.py": "953e1171a80c1ff8dcb950dca9a999ee922a4b048e275f6f5294544037c59c78",
+      "executor/verify.py": "ce350e90e8582674fc77051ad80861f8caaa05633d925aac8548dd6391668137",
+      "runner": "e7187e7ac655f0760905cc241f4b6f94a6ca182d93573c2a1acebb4467acd4e0"
+    },
+    "purpose": "Personal feedback-fixer fixture; trusted runtime snapshot only",
+    "runner_platform": "linux/amd64",
+    "schema_version": 1,
+    "source_base_commit": "c9628e453b455da764edcc621700e858ee84010e",
+    "source_branch": "feature/feedback-plan-lifecycle",
+    "source_repository": "boldtrail/nexus-core",
+    "uncommitted_working_tree_snapshot": true
+  },
+  "tooling_asset_id": 725503259,
+  "tooling_release": "https://github.com/mattcatalano/feedback-fixer-fixture/releases/tag/feedback-fixer-tooling-1b0492f20737",
+  "tooling_sha256": "1b0492f207379aaee0b7d450f12331c56c3a26d7f082d4357eb857cfe5bdd21f"
+}
