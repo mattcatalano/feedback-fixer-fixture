@@ -37,6 +37,11 @@ superseding plan before posting a standalone `/approve`. Approval should produce
 one isolated fix run and one AI-generated PR; this repository's ordinary CI then
 runs. Nothing automatically merges, closes the issue, or deploys.
 
+Plan verification and reproduction entries are raw executable commands, such as
+`cd exports && go test ./...`; invalid/manual checks fail before coding-model
+execution. A historical prose-based plan needs `/iterate` and fresh approval,
+not an edit to the approved plan or a rerun of the unchanged failed workflow.
+
 New recovery checkpoints and workflow notices show readable, authenticated status
 and plan/run/PR links. They record lifecycle transitions, not extra fix attempts.
 Older marker-only comments can display “No description provided”; leave those
