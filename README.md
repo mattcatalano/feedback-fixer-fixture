@@ -54,3 +54,8 @@ checkout stopped while using this manually prepared worker; it would overwrite
 the deployment configuration. The two fixture-only GitHub tokens expire on
 2026-11-15. The executor uses the existing local development model key and budget;
 no publishing token or model key is injected into generated-code containers.
+
+## PR warning presentation preview
+
+This draft branch exists only to preview the Feedback Fixer PR title and caution
+banner. It is not a verified bug fix and must not be merged.
