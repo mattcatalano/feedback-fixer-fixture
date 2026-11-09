@@ -39,8 +39,8 @@ jobs:
       - name: Bootstrap immutable trusted tooling bundle
         env:
           GH_TOKEN: ${{ github.token }}
-          FEEDBACK_TOOLING_ASSET_ID: '725503259'
-          FEEDBACK_TOOLING_ASSET_SHA256: '1b0492f207379aaee0b7d450f12331c56c3a26d7f082d4357eb857cfe5bdd21f'
+          FEEDBACK_TOOLING_ASSET_ID: '725608085'
+          FEEDBACK_TOOLING_ASSET_SHA256: '2d76939cfa1d656f4867a4213cf3ee99c277d89e3c42eda5a0063cee3efd0943'
         shell: bash
         run: |
           set -euo pipefail

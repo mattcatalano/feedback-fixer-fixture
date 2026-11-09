@@ -37,6 +37,12 @@ superseding plan before posting a standalone `/approve`. Approval should produce
 one isolated fix run and one AI-generated PR; this repository's ordinary CI then
 runs. Nothing automatically merges, closes the issue, or deploys.
 
+New recovery checkpoints and workflow notices show readable, authenticated status
+and plan/run/PR links. They record lifecycle transitions, not extra fix attempts.
+Older marker-only comments can display “No description provided”; leave those
+signed records untouched, including avoiding GitHub's minimize action, because
+their edit timestamps are part of restart validation.
+
 The local worker is explicitly pinned to this repository. Keep the older Tilt
 checkout stopped while using this manually prepared worker; it would overwrite
 the deployment configuration. The two fixture-only GitHub tokens expire on

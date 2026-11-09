@@ -40,7 +40,7 @@
         "containers": [
           {
             "name": "user-feedback-fixer",
-            "image": "nexus-pipelines-user-feedback-fixer:fixture-2e2f7eff40ba",
+            "image": "nexus-pipelines-user-feedback-fixer:fixture-e6b13d3b54c2",
             "imagePullPolicy": "IfNotPresent",
             "securityContext": {
               "allowPrivilegeEscalation": false,
