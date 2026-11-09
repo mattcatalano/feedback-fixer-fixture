@@ -34,7 +34,8 @@ make send-feedback-flag-local FLAG=bug-csv-missing-contact
 Follow the issue link in the local worker log. Wait for its proposed plan, then
 post `/iterate <your requested change>` as a standalone comment. Wait for the
 superseding plan before posting a standalone `/approve`. Approval should produce
-one isolated fix run and one AI-generated PR; this repository's ordinary CI then
+one isolated fix run and one PR marked `[AI-GENERATED]` with a red GitHub `CAUTION`
+banner requiring human review; this repository's ordinary CI then
 runs. Nothing automatically merges, closes the issue, or deploys.
 
 Plan verification and reproduction entries are raw executable commands, such as
